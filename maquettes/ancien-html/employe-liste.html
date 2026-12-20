@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mes tickets — Employé</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/app.css" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">HelpDesk IT</a>
+      <div class="collapse navbar-collapse show">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item"><a class="nav-link" href="employe-declarer.html">Déclarer</a></li>
+          <li class="nav-item"><a class="nav-link active" href="employe-liste.html">Mes tickets</a></li>
+        </ul>
+        <span class="navbar-text text-white-50 small">Profil : Employé · Marie Dupont</span>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container main-content">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h1 class="h4 mb-0">Mes tickets</h1>
+      <a href="employe-declarer.html" class="btn btn-primary btn-sm">+ Nouveau ticket</a>
+    </div>
+
+    <div class="table-responsive table-tickets">
+      <table class="table table-hover mb-0 align-middle">
+        <thead class="table-light">
+          <tr>
+            <th>Titre</th>
+            <th>Statut</th>
+            <th>Priorité</th>
+            <th>Créé le</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>VPN inaccessible</td>
+            <td><span class="badge text-bg-info">En cours</span></td>
+            <td><span class="badge badge-priority-haute">Haute</span></td>
+            <td>09/12/2026</td>
+            <td><a href="employe-detail.html" class="btn btn-outline-secondary btn-sm">Détail</a></td>
+          </tr>
+          <tr>
+            <td>Écran bleu au démarrage</td>
+            <td><span class="badge text-bg-secondary">Ouvert</span></td>
+            <td><span class="badge badge-priority-normale">Normale</span></td>
+            <td>05/12/2026</td>
+            <td><a href="employe-detail.html" class="btn btn-outline-secondary btn-sm">Détail</a></td>
+          </tr>
+          <tr>
+            <td>Imprimante salle 204</td>
+            <td><span class="badge text-bg-success">Résolu</span></td>
+            <td><span class="badge badge-priority-normale">Normale</span></td>
+            <td>01/12/2026</td>
+            <td><a href="employe-detail.html" class="btn btn-outline-secondary btn-sm">Détail</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="footer-hint mt-2">Exemple sans données : tableau vide avec message « Aucun ticket pour le moment ».</p>
+    <p class="text-center footer-hint mt-3">Maquette Projet 7 — SC7-19</p>
+  </main>
+</body>
+</html>

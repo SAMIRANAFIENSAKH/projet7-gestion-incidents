@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Détail ticket — Employé</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/app.css" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">HelpDesk IT</a>
+      <div class="collapse navbar-collapse show">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item"><a class="nav-link" href="employe-declarer.html">Déclarer</a></li>
+          <li class="nav-item"><a class="nav-link active" href="employe-liste.html">Mes tickets</a></li>
+        </ul>
+        <span class="navbar-text text-white-50 small">Profil : Employé · Marie Dupont</span>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container main-content">
+    <a href="employe-liste.html" class="btn btn-link btn-sm ps-0 mb-2">&larr; Retour à la liste</a>
+    <div class="card border-0 shadow-sm">
+      <div class="card-body p-4">
+        <h1 class="h4">VPN inaccessible</h1>
+        <p class="text-muted small mb-3">Ticket #SC7-DEMO-001 · Créé le 09/12/2026 à 10:15</p>
+        <div class="mb-3">
+          <span class="badge text-bg-info me-1">En cours</span>
+          <span class="badge badge-priority-haute me-1">Priorité haute</span>
+          <span class="badge text-bg-success">Dans le délai</span>
+        </div>
+        <h2 class="h6 text-muted">Description</h2>
+        <p>Depuis ce matin, le client VPN affiche « échec d'authentification ». Redémarrage déjà effectué.</p>
+        <hr>
+        <dl class="row small mb-0">
+          <dt class="col-sm-3">Technicien</dt>
+          <dd class="col-sm-9">Karim Benali</dd>
+          <dt class="col-sm-3">Échéance SLA</dt>
+          <dd class="col-sm-9">09/12/2026 18:15</dd>
+          <dt class="col-sm-3">Dernière mise à jour</dt>
+          <dd class="col-sm-9">09/12/2026 14:30</dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="card border-0 shadow-sm mt-3">
+      <div class="card-body p-4">
+        <h2 class="h6">Commentaires</h2>
+        <div class="bg-light rounded p-3 small mb-3">
+          <p class="text-muted mb-1">Karim Benali · 09/12/2026 14:20</p>
+          <p class="mb-0">Je vérifie le compte VPN et je reviens vers vous.</p>
+        </div>
+        <textarea class="form-control mb-2" rows="3" placeholder="Ajouter un commentaire"></textarea>
+        <button type="button" class="btn btn-primary btn-sm">Envoyer</button>
+      </div>
+    </div>
+
+    <div class="card border-0 shadow-sm mt-3">
+      <div class="card-body p-4">
+        <h2 class="h6">Historique</h2>
+        <ul class="small mb-0">
+          <li>09/12/2026 10:15 · Marie Dupont · Ticket déclaré</li>
+          <li>09/12/2026 11:00 · Leila Mansouri · Priorité changée en Haute</li>
+          <li>09/12/2026 11:10 · Leila Mansouri · Ticket affecté à Karim Benali</li>
+          <li>09/12/2026 14:05 · Karim Benali · Statut passé à En cours</li>
+        </ul>
+      </div>
+    </div>
+    <p class="text-center footer-hint mt-3">Maquette HelpDesk IT — SC7-20</p>
+  </main>
+</body>
+</html>

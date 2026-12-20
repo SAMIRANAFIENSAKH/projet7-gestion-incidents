@@ -1,0 +1,24 @@
+IssueKey,StoryId,SummaryCourt,Auteur,Email,SprintNum
+SC7-1,US01,Declarer un incident,Yousra,youssraatti18@gmail.com,1
+SC7-2,US02,Voir ses tickets,Yousra,youssraatti18@gmail.com,1
+SC7-3,US03,Suivre leur etat,Yousra,youssraatti18@gmail.com,1
+SC7-4,US04,Joindre une capture,Yousra,youssraatti18@gmail.com,3
+SC7-5,US05,Consulter la file,Samira,samira44nafi@gmail.com,2
+SC7-6,US06,Affecter un ticket,Samira,samira44nafi@gmail.com,2
+SC7-7,US07,Definir la priorite,Samira,samira44nafi@gmail.com,2
+SC7-8,US08,Consulter les statistiques,Samira,samira44nafi@gmail.com,3
+SC7-9,US09,Voir tickets affectes,Benkhlifa,,2
+SC7-10,US10,Changer le statut,Benkhlifa,,2
+SC7-11,US11,Cloturer incident resolu,Benkhlifa,,2
+SC7-12,US12,Consulter historique,Benkhlifa,,3
+SC7-13,US13,Creer un compte,Ilham,,3
+SC7-14,US14,S authentifier,Ilham,,1
+SC7-15,US15,Commenter,Ilham,,3
+SC7-16,US16,Gerer comptes et roles,Ilham,,3
+SC7-17,US17,Echeance et etat SLA,Yousra,youssraatti18@gmail.com,2
+SC7-18,TASK,Maquette formulaire,Samira,samira44nafi@gmail.com,1
+SC7-19,TASK,Maquette liste,Samira,samira44nafi@gmail.com,1
+SC7-20,TASK,Maquette detail,Samira,samira44nafi@gmail.com,1
+SC7-21,TASK,Modeles CR,Samira,samira44nafi@gmail.com,1
+SC7-22,TASK,Maquette file responsable,Samira,samira44nafi@gmail.com,2
+SC7-23,TASK,Maquette liste technicien,Samira,samira44nafi@gmail.com,2

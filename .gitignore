@@ -1,0 +1,30 @@
+# Dependencies and build
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+node_modules/
+.next/
+
+# Secrets
+.env
+.env.*
+*.pem
+*.key
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local leftovers not for the team repo
+h3s-src/
+django-ready/
+frontend/h3s-backend/
+frontend/database/h3s_tickets.sql
+
+# Jira helper scripts (keep tokens out of Git)
+jira_*.py
+jira_*.ps1
+LANCER-JIRA-SC7.ps1
+RUN-*.ps1

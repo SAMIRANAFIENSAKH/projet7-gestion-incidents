@@ -1,0 +1,7 @@
+Deposer ici pour le dossier J7 :
+
+- capture-sprint1-jira.png (backlog ou tableau SC7-18..21 Termine)
+- capture-mes-10-tickets.png (filtre assignee = currentUser)
+- capture-maquette-declarer.png (optionnel)
+
+Nommage : date ou sprint dans le nom de fichier.

@@ -1,0 +1,14 @@
+Salut,
+
+Cote UI employe (Sprint 1) :
+
+- Maquettes HTML : Projet7-GestionIncidents/maquettes/
+- Templates Django prets a copier : Projet7-GestionIncidents/django-ready/
+  (base.html, ticket_create, ticket_list, ticket_detail + app.css)
+
+A brancher sur ton modele Ticket + urls ticket_create, ticket_list, ticket_detail.
+Je peux t aider en binome sur la creation ticket (plan PDF).
+
+Jira SC7 : US05-US08 sont les miennes ; parcours employe = US01-03 (Yousra) mais ecrans de mon cote.
+
+Samira

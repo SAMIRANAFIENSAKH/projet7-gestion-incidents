@@ -1,0 +1,34 @@
+{
+  "sprints": {
+    "1": "SC7 Sprint 1 — Déclarer et suivre un ticket",
+    "2": "SC7 Sprint 2 — SLA et file de traitement",
+    "3": "SC7 Sprint 3 — Compléter et stabiliser"
+  },
+  "stories": [
+    {"id": "US01", "summary": "Déclarer un incident avec description", "sprint": 1, "owner": "yousra", "labels": ["yousra", "employe", "sprint-1"]},
+    {"id": "US02", "summary": "Voir ses tickets", "sprint": 1, "owner": "yousra", "labels": ["yousra", "employe", "sprint-1", "auteur-yousra"]},
+    {"id": "US03", "summary": "Suivre leur état", "sprint": 1, "owner": "yousra", "labels": ["yousra", "employe", "sprint-1", "auteur-yousra"]},
+    {"id": "US04", "summary": "Joindre une capture au ticket", "sprint": 3, "owner": "yousra", "labels": ["yousra", "employe", "sprint-3"]},
+    {"id": "US05", "summary": "Consulter la file", "sprint": 2, "owner": "samira", "labels": ["samira", "responsable", "sprint-2", "auteur-samira"]},
+    {"id": "US06", "summary": "Affecter un ticket", "sprint": 2, "owner": "samira", "labels": ["samira", "responsable", "sprint-2", "auteur-samira"]},
+    {"id": "US07", "summary": "Définir la priorité", "sprint": 2, "owner": "samira", "labels": ["samira", "responsable", "sprint-2", "auteur-samira"]},
+    {"id": "US08", "summary": "Consulter les statistiques", "sprint": 3, "owner": "samira", "labels": ["samira", "responsable", "sprint-3", "auteur-samira"]},
+    {"id": "US09", "summary": "Voir les tickets qui me sont affectés", "sprint": 2, "owner": "benkhlifa", "labels": ["benkhlifa", "technicien", "sprint-2"]},
+    {"id": "US10", "summary": "Changer le statut d'un ticket", "sprint": 2, "owner": "benkhlifa", "labels": ["benkhlifa", "technicien", "sprint-2"]},
+    {"id": "US11", "summary": "Clôturer un incident résolu", "sprint": 2, "owner": "benkhlifa", "labels": ["benkhlifa", "responsable", "sprint-2"]},
+    {"id": "US12", "summary": "Consulter l'historique d'un ticket", "sprint": 3, "owner": "benkhlifa", "labels": ["benkhlifa", "ilham", "sprint-3"]},
+    {"id": "US13", "summary": "Créer un compte employé", "sprint": 3, "owner": "ilham", "labels": ["ilham", "compte", "sprint-3"]},
+    {"id": "US14", "summary": "S'authentifier", "sprint": 1, "owner": "ilham", "labels": ["ilham", "compte", "sprint-1"]},
+    {"id": "US15", "summary": "Commenter un ticket", "sprint": 3, "owner": "ilham", "labels": ["ilham", "sprint-3"]},
+    {"id": "US16", "summary": "Gérer comptes et rôles (admin)", "sprint": 3, "owner": "ilham", "labels": ["ilham", "admin", "sprint-3"]},
+    {"id": "US17", "summary": "Voir l'échéance et l'état SLA", "sprint": 2, "owner": "equipe", "labels": ["yousra", "equipe", "sla", "sprint-2"]}
+  ],
+  "samiraTasks": [
+    {"summary": "[Samira solo] Maquette formulaire (UI employe — besoins US01, auteur Yousra)", "desc": "Implementation maquette. US01 est redigee par Yousra. Lien HTML maquettes/employe-declarer.html"},
+    {"summary": "[Samira solo] Maquette liste (UI employe — besoins US02, auteur Yousra)", "desc": "US02 auteur Yousra. maquettes/employe-liste.html"},
+    {"summary": "[Samira solo] Maquette detail (UI employe — besoins US03, auteur Yousra)", "desc": "US03 auteur Yousra. maquettes/employe-detail.html"},
+    {"summary": "[Samira solo] Modèles vides — CR Planning, Daily, Review, Rétro", "desc": "Gabarits pour le dossier J7."},
+    {"summary": "[Samira solo] Maquette Figma — file responsable IT (prépa Sprint 2)", "desc": "Wireframe file + badges priorité/SLA."},
+    {"summary": "[Samira solo] Maquette Figma — liste technicien (prépa Sprint 2)", "desc": "Gabarit commun avec la file responsable."}
+  ]
+}
