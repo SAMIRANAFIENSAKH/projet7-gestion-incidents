@@ -2,6 +2,7 @@
 frontend/node_modules/
 frontend/.next/
 frontend/out/
+frontend/pnpm-lock.yaml
 node_modules/
 .next/
 
@@ -17,13 +18,29 @@ Thumbs.db
 .vscode/
 .idea/
 
-# Local leftovers not for the team repo
+# Local leftovers
 h3s-src/
 django-ready/
 frontend/h3s-backend/
-frontend/database/h3s_tickets.sql
+frontend/database/
 
-# Jira helper scripts (keep tokens out of Git)
+# Personal notes and Jira helpers, not needed by the team repo
+A-FAIRE-*.md
+AVANCEMENT-SAMIRA.md
+ORAL-SAMIRA.md
+README-JIRA-SAMIRA.md
+REPARTITION-PLAN-PDF.md
+SAMIRA-*.md
+SCENES-SPRINT2-GUIDE.md
+SPRINT-BACKLOGS-SAMIRA.md
+MESSAGE-BENKHLIFA.txt
+CREER-DEPOT-GIT.ps1
+OUVRIR-MAQUETTES.ps1
+sc7_*.json
+sc7_*.csv
+preuves-j7/
+maquettes/ancien-html/
+maquettes/modeles-compte-rendu.md
 jira_*.py
 jira_*.ps1
 LANCER-JIRA-SC7.ps1
