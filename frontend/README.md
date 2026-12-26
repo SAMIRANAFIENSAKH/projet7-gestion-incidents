@@ -21,7 +21,7 @@ Mot de passe : `demo123`
 - technicien@demo.local
 - admin@demo.local
 
-Les donnees sont dans le navigateur (localStorage) pour que le frontend fonctionne avant le branchement PHP/MySQL de Yousra et Benkhlifa.
+Le frontend consomme l'API PHP sur http://localhost:8000. Demarrer MySQL et le backend avant `npm run dev`.
 
 ## Ecrans livres
 

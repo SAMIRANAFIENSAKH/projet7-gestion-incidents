@@ -6,22 +6,23 @@ import AppShell from "@/components/app-shell"
 import { TicketBadges } from "@/components/ticket-badges"
 import { affecter, currentUser, getTickets, getUsers, setPriorite, ticketHasUnread, userName } from "@/lib/store"
 import { trierTicketsOuverts } from "@/lib/sla"
-import type { Priorite, Ticket } from "@/lib/types"
+import type { Priorite, Ticket, User } from "@/lib/types"
 
 export default function FileResponsablePage() {
   const [tickets, setTickets] = useState<Ticket[]>([])
+  const [techniciens, setTechniciens] = useState<User[]>([])
   const [userId, setUserId] = useState<number | null>(null)
-  const techniciens = getUsers().filter((u) => u.role === "technicien")
 
-  function load() {
+  async function load() {
     const user = currentUser()
     setUserId(user?.id ?? null)
-    const ouverts = getTickets().filter((t) => t.statut !== "Cloture")
-    setTickets(trierTicketsOuverts(ouverts))
+    const [list, users] = await Promise.all([getTickets(), getUsers()])
+    setTechniciens(users.filter((u) => u.role === "technicien"))
+    setTickets(trierTicketsOuverts(list.filter((t) => t.statut !== "Cloture")))
   }
 
   useEffect(() => {
-    load()
+    load().catch(() => setTickets([]))
   }, [])
 
   return (
@@ -61,11 +62,11 @@ export default function FileResponsablePage() {
                     <select
                       className="rounded border px-2 py-1"
                       value={ticket.priorite}
-                      onChange={(e) => {
+                      onChange={async (e) => {
                         const user = currentUser()
                         if (!user) return
-                        setPriorite(ticket.id, e.target.value as Priorite, user.id)
-                        load()
+                        await setPriorite(ticket.id, e.target.value as Priorite, user.id)
+                        await load()
                       }}
                     >
                       <option>Critique</option>
@@ -77,12 +78,12 @@ export default function FileResponsablePage() {
                     <select
                       className="rounded border px-2 py-1"
                       value={ticket.technicienId ?? ""}
-                      onChange={(e) => {
+                      onChange={async (e) => {
                         if (!e.target.value) return
                         const user = currentUser()
                         if (!user) return
-                        affecter(ticket.id, Number(e.target.value), user.id)
-                        load()
+                        await affecter(ticket.id, Number(e.target.value), user.id)
+                        await load()
                       }}
                     >
                       <option value="">Choisir</option>

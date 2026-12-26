@@ -34,11 +34,17 @@ SAMIRA-*.md
 SCENES-SPRINT2-GUIDE.md
 SPRINT-BACKLOGS-SAMIRA.md
 MESSAGE-BENKHLIFA.txt
+MESSAGE-USRA-BACKEND.txt
+backend/
+livrables-yousra/
+CONTRAT-API-EQUIPE.md
 CREER-DEPOT-GIT.ps1
 OUVRIR-MAQUETTES.ps1
 sc7_*.json
 sc7_*.csv
 preuves-j7/
+livrables-samira/html/
+livrables-samira/GENERER-PDF.ps1
 maquettes/ancien-html/
 maquettes/modeles-compte-rendu.md
 jira_*.py

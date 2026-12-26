@@ -2,7 +2,17 @@
 
 Depot de l'equipe. Partie actuelle : frontend Samira.
 
-## Lancer le frontend
+## Lancer l'application
+
+1. Demarrer MySQL.
+2. Lancer le backend :
+
+```powershell
+cd backend
+powershell -ExecutionPolicy Bypass -File .\LANCER-BACKEND.ps1
+```
+
+3. Lancer le frontend :
 
 ```powershell
 cd frontend

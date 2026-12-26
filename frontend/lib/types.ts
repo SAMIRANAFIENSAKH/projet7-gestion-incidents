@@ -7,7 +7,7 @@ export interface User {
   nom: string
   prenom: string
   email: string
-  password: string
+  password?: string
   role: Role
 }
 
@@ -44,6 +44,8 @@ export interface Ticket {
   dateCreation: string
   dateResolution: string | null
   slaFige: string | null
+  echeance?: string
+  etatSla?: string
   pieceJointe?: PieceJointe | null
 }
 

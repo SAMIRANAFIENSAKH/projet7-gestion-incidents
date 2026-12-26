@@ -4,8 +4,8 @@ import { useEffect, useState } from "react"
 import Link from "next/link"
 import DeleteTicketButton from "@/components/delete-ticket-button"
 import { TicketBadges } from "@/components/ticket-badges"
-import { currentUser, getEvents, getTickets, ticketHasUnread, userName } from "@/lib/store"
-import type { Ticket } from "@/lib/types"
+import { currentUser, getEvents, getHistorique, getUsers, ticketHasUnread, userName } from "@/lib/store"
+import type { Evenement, Ticket } from "@/lib/types"
 
 export default function HistoriqueIncidents({
   detailBase,
@@ -15,19 +15,23 @@ export default function HistoriqueIncidents({
   canDelete?: boolean
 }) {
   const [tickets, setTickets] = useState<Ticket[]>([])
+  const [eventsByTicket, setEventsByTicket] = useState<Record<number, Evenement[]>>({})
   const [userId, setUserId] = useState<number | null>(null)
 
-  function load() {
+  async function load() {
     const user = currentUser()
     setUserId(user?.id ?? null)
-    const list = [...getTickets()].sort(
+    await getUsers()
+    const list = [...(await getHistorique())].sort(
       (a, b) => new Date(b.dateCreation).getTime() - new Date(a.dateCreation).getTime(),
     )
     setTickets(list)
+    const entries = await Promise.all(list.map(async (ticket) => [ticket.id, await getEvents(ticket.id)] as const))
+    setEventsByTicket(Object.fromEntries(entries))
   }
 
   useEffect(() => {
-    load()
+    load().catch(() => setTickets([]))
   }, [])
 
   return (
@@ -41,7 +45,7 @@ export default function HistoriqueIncidents({
       ) : (
         <div className="space-y-3">
           {tickets.map((ticket) => {
-            const events = getEvents().filter((e) => e.ticketId === ticket.id)
+            const events = eventsByTicket[ticket.id] || []
             return (
               <div key={ticket.id} className="rounded-xl border bg-white p-4">
                 <div className="flex flex-wrap items-start justify-between gap-3">

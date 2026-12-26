@@ -1,10 +1,10 @@
 "use client"
 
-import { FormEvent, useEffect, useMemo, useState } from "react"
+import { FormEvent, useEffect, useState } from "react"
 import { TicketBadges } from "@/components/ticket-badges"
 import { addComment, currentUser, getComments, getEvents, markTicketNotificationsRead, userName } from "@/lib/store"
 import { echeanceIso } from "@/lib/sla"
-import type { Ticket } from "@/lib/types"
+import type { Commentaire, Evenement, Ticket } from "@/lib/types"
 import { Button } from "@/components/ui/button"
 import { Textarea } from "@/components/ui/textarea"
 
@@ -16,26 +16,31 @@ export default function TicketDetail({
   onRefresh: () => void
 }) {
   const [texte, setTexte] = useState("")
-  const comments = useMemo(
-    () => getComments().filter((c) => c.ticketId === ticket.id),
-    [ticket.id, ticket.statut, texte],
-  )
-  const events = useMemo(
-    () => getEvents().filter((e) => e.ticketId === ticket.id),
-    [ticket.id, ticket.statut, texte],
-  )
+  const [comments, setComments] = useState<Commentaire[]>([])
+  const [events, setEvents] = useState<Evenement[]>([])
+
+  async function loadDetail() {
+    const [c, e] = await Promise.all([getComments(ticket.id), getEvents(ticket.id)])
+    setComments(c)
+    setEvents(e)
+  }
 
   useEffect(() => {
+    loadDetail().catch(() => {
+      setComments([])
+      setEvents([])
+    })
     const user = currentUser()
-    if (user) markTicketNotificationsRead(user.id, ticket.id)
-  }, [ticket.id])
+    if (user) markTicketNotificationsRead(user.id, ticket.id).catch(() => {})
+  }, [ticket.id, ticket.statut])
 
-  function onComment(e: FormEvent) {
+  async function onComment(e: FormEvent) {
     e.preventDefault()
     const user = currentUser()
     if (!user || !texte.trim()) return
-    addComment(ticket.id, user.id, texte.trim())
+    await addComment(ticket.id, user.id, texte.trim())
     setTexte("")
+    await loadDetail()
     onRefresh()
   }
 
@@ -80,7 +85,7 @@ export default function TicketDetail({
           </div>
           <div>
             <dt className="text-slate-500">Echeance SLA</dt>
-            <dd>{new Date(echeanceIso(ticket)).toLocaleString("fr-FR")}</dd>
+            <dd>{new Date(ticket.echeance || echeanceIso(ticket)).toLocaleString("fr-FR")}</dd>
           </div>
         </dl>
       </div>

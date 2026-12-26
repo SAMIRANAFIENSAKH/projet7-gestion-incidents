@@ -1,9 +1,9 @@
 "use client"
 
-import { FormEvent, useEffect, useState } from "react"
+import { FormEvent, useState } from "react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
-import { homeFor, login, resetDemo } from "@/lib/store"
+import { homeFor, login } from "@/lib/store"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -14,18 +14,14 @@ export default function LoginPage() {
   const [error, setError] = useState("")
   const router = useRouter()
 
-  useEffect(() => {
-    if (!localStorage.getItem("p7_tickets")) resetDemo()
-  }, [])
-
-  function onSubmit(e: FormEvent) {
+  async function onSubmit(e: FormEvent) {
     e.preventDefault()
     setError("")
     if (!email || !password) {
       setError("Email et mot de passe obligatoires.")
       return
     }
-    const user = login(email, password)
+    const user = await login(email, password)
     if (!user) {
       setError("Email ou mot de passe incorrect.")
       return

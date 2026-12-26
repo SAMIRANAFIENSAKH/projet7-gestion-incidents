@@ -5,7 +5,7 @@ import Link from "next/link"
 import { useParams } from "next/navigation"
 import AppShell from "@/components/app-shell"
 import TicketDetail from "@/components/ticket-detail"
-import { changerStatut, currentUser, getTickets } from "@/lib/store"
+import { changerStatut, currentUser, getTicket } from "@/lib/store"
 import type { Statut, Ticket } from "@/lib/types"
 import { Button } from "@/components/ui/button"
 
@@ -14,27 +14,32 @@ export default function TechnicienDetailPage() {
   const [ticket, setTicket] = useState<Ticket | null>(null)
   const [denied, setDenied] = useState(false)
 
-  function load() {
+  async function load() {
     const user = currentUser()
-    const found = getTickets().find((t) => t.id === Number(params.id)) || null
-    if (!user || !found || found.technicienId !== user.id) {
+    try {
+      const found = await getTicket(Number(params.id))
+      if (!user || found.technicienId !== user.id) {
+        setDenied(true)
+        setTicket(null)
+        return
+      }
+      setDenied(false)
+      setTicket(found)
+    } catch {
       setDenied(true)
       setTicket(null)
-      return
     }
-    setDenied(false)
-    setTicket(found)
   }
 
   useEffect(() => {
     load()
   }, [params.id])
 
-  function go(statut: Statut) {
+  async function go(statut: Statut) {
     const user = currentUser()
     if (!user || !ticket) return
-    changerStatut(ticket.id, statut, user.id)
-    load()
+    await changerStatut(ticket.id, statut, user.id)
+    await load()
   }
 
   return (

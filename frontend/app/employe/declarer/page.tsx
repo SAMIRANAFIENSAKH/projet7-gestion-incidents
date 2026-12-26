@@ -45,7 +45,7 @@ export default function DeclarerPage() {
     if (!user) return
     try {
       const pieceJointe = fichier ? await readFile(fichier) : null
-      const ticket = createTicket(user.id, titre.trim(), description.trim(), pieceJointe)
+      const ticket = await createTicket(user.id, titre.trim(), description.trim(), pieceJointe)
       router.push(`/employe/tickets/${ticket.id}`)
     } catch (err) {
       setErrors({ fichier: err instanceof Error ? err.message : "Piece jointe impossible." })

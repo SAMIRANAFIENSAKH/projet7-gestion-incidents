@@ -14,7 +14,7 @@ export default function ForgotPasswordPage() {
   const [error, setError] = useState("")
   const [success, setSuccess] = useState("")
 
-  function onSubmit(e: FormEvent) {
+  async function onSubmit(e: FormEvent) {
     e.preventDefault()
     setError("")
     setSuccess("")
@@ -30,7 +30,7 @@ export default function ForgotPasswordPage() {
       setError("Les mots de passe ne correspondent pas.")
       return
     }
-    const ok = resetPassword(email, password)
+    const ok = await resetPassword(email, password)
     if (!ok) {
       setError("Aucun compte ne correspond a cet email.")
       return

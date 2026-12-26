@@ -30,11 +30,11 @@ export default function ClotureActions({
     <div className="mb-4">
       {error && <p className="mb-3 rounded-md bg-red-50 p-3 text-sm text-red-700">{error}</p>}
       <Button
-        onClick={() => {
+        onClick={async () => {
           try {
             const user = currentUser()
             if (!user) return
-            cloturer(ticket.id, user.id)
+            await cloturer(ticket.id, user.id)
             setError("")
             onRefresh()
           } catch (err) {

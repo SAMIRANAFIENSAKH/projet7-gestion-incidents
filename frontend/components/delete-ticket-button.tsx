@@ -24,13 +24,13 @@ export default function DeleteTicketButton({
         type="button"
         variant="destructive"
         size="sm"
-        onClick={() => {
+        onClick={async () => {
           const ok = window.confirm(`Supprimer le ticket #${ticketId} ? Cette action est definitive.`)
           if (!ok) return
           try {
             const user = currentUser()
             if (!user) return
-            deleteTicket(ticketId, user.id)
+            await deleteTicket(ticketId, user.id)
             if (onDeleted) onDeleted()
             if (redirectTo) router.push(redirectTo)
           } catch (err) {

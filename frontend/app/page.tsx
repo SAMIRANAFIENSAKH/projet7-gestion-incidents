@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react"
 import Link from "next/link"
-import { currentUser, homeFor, resetDemo } from "@/lib/store"
+import { currentUser, homeFor } from "@/lib/store"
 import type { User } from "@/lib/types"
 import { Button } from "@/components/ui/button"
 
@@ -10,7 +10,6 @@ export default function HomePage() {
   const [user, setUser] = useState<User | null>(null)
 
   useEffect(() => {
-    if (!localStorage.getItem("p7_tickets")) resetDemo()
     setUser(currentUser())
   }, [])
 

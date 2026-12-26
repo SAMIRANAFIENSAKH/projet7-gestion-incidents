@@ -8,7 +8,7 @@ export default function DashboardPage() {
   const [data, setData] = useState({ ouverts: 0, critiques: 0, retards: 0 })
 
   useEffect(() => {
-    setData(stats())
+    stats().then(setData).catch(() => setData({ ouverts: 0, critiques: 0, retards: 0 }))
   }, [])
 
   const cards = [

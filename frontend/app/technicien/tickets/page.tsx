@@ -4,7 +4,7 @@ import { useEffect, useState } from "react"
 import Link from "next/link"
 import AppShell from "@/components/app-shell"
 import { TicketBadges } from "@/components/ticket-badges"
-import { currentUser, ticketHasUnread, ticketsFor } from "@/lib/store"
+import { currentUser, getNotifications, ticketHasUnread, ticketsFor } from "@/lib/store"
 import { trierTicketsOuverts } from "@/lib/sla"
 import type { Ticket } from "@/lib/types"
 
@@ -14,10 +14,11 @@ export default function TechnicienTicketsPage() {
 
   useEffect(() => {
     const user = currentUser()
-    if (user) {
-      setUserId(user.id)
-      setTickets(trierTicketsOuverts(ticketsFor(user)))
-    }
+    if (!user) return
+    setUserId(user.id)
+    Promise.all([ticketsFor(user), getNotifications()])
+      .then(([list]) => setTickets(trierTicketsOuverts(list)))
+      .catch(() => setTickets([]))
   }, [])
 
   return (

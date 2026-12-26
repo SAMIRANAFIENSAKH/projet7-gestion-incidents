@@ -5,21 +5,23 @@ import Link from "next/link"
 import AppShell from "@/components/app-shell"
 import DeleteTicketButton from "@/components/delete-ticket-button"
 import { TicketBadges } from "@/components/ticket-badges"
-import { currentUser, getTickets, ticketHasUnread, userName } from "@/lib/store"
+import { currentUser, getTickets, getUsers, ticketHasUnread, userName } from "@/lib/store"
 import type { Ticket } from "@/lib/types"
 
 export default function AdminTicketsPage() {
   const [tickets, setTickets] = useState<Ticket[]>([])
   const [userId, setUserId] = useState<number | null>(null)
 
-  function load() {
+  async function load() {
     const user = currentUser()
     setUserId(user?.id ?? null)
-    setTickets([...getTickets()].sort((a, b) => new Date(b.dateCreation).getTime() - new Date(a.dateCreation).getTime()))
+    await getUsers()
+    const list = await getTickets()
+    setTickets([...list].sort((a, b) => new Date(b.dateCreation).getTime() - new Date(a.dateCreation).getTime()))
   }
 
   useEffect(() => {
-    load()
+    load().catch(() => setTickets([]))
   }, [])
 
   return (

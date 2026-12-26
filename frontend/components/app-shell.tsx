@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react"
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
-import { currentUser, homeFor, logout } from "@/lib/store"
+import { currentUser, homeFor, loadLookups, logout } from "@/lib/store"
 import type { Role, User } from "@/lib/types"
 import { Button } from "@/components/ui/button"
 import NotificationsBell from "@/components/notifications-bell"
@@ -49,6 +49,7 @@ export default function AppShell({
       return
     }
     setUser(session)
+    loadLookups()
   }, [router, allowed.join(",")])
 
   if (!user) return <div className="p-8 text-sm text-slate-500">Chargement...</div>
@@ -85,8 +86,8 @@ export default function AppShell({
             <Button
               variant="outline"
               size="sm"
-              onClick={() => {
-                logout()
+              onClick={async () => {
+                await logout()
                 router.push("/login")
               }}
             >

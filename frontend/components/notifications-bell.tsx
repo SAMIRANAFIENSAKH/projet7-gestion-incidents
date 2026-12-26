@@ -19,14 +19,20 @@ export default function NotificationsBell({ user }: { user: User }) {
   const [items, setItems] = useState<Notification[]>([])
   const [count, setCount] = useState(0)
 
-  function load() {
-    setItems(notificationsFor(user.id).slice(0, 12))
+  async function load() {
+    const list = await notificationsFor(user.id)
+    setItems(list.slice(0, 12))
     setCount(unreadCount(user.id))
   }
 
   useEffect(() => {
-    load()
-    return onNotificationsChange(load)
+    load().catch(() => {
+      setItems([])
+      setCount(0)
+    })
+    return onNotificationsChange(() => {
+      load().catch(() => {})
+    })
   }, [user.id])
 
   return (
@@ -55,9 +61,9 @@ export default function NotificationsBell({ user }: { user: User }) {
               <button
                 type="button"
                 className="text-xs text-blue-700 underline"
-                onClick={() => {
-                  markAllNotificationsRead(user.id)
-                  load()
+                onClick={async () => {
+                  await markAllNotificationsRead(user.id)
+                  await load()
                 }}
               >
                 Tout marquer lu
@@ -73,8 +79,8 @@ export default function NotificationsBell({ user }: { user: User }) {
                   <Link
                     href={ticketHref(user.role, item.ticketId)}
                     className={`block rounded-md p-2 text-sm ${item.lu ? "bg-slate-50 text-slate-600" : "bg-blue-50 text-slate-800"}`}
-                    onClick={() => {
-                      markNotificationRead(item.id)
+                    onClick={async () => {
+                      await markNotificationRead(item.id)
                       setOpen(false)
                     }}
                   >

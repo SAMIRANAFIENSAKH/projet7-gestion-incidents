@@ -25,15 +25,15 @@ export default function AdminPage() {
   const [error, setError] = useState("")
   const [success, setSuccess] = useState("")
 
-  function load() {
-    setUsers(getUsers())
+  async function load() {
+    setUsers(await getUsers())
   }
 
   useEffect(() => {
-    load()
+    load().catch(() => setUsers([]))
   }, [])
 
-  function onSubmit(e: FormEvent) {
+  async function onSubmit(e: FormEvent) {
     e.preventDefault()
     setError("")
     setSuccess("")
@@ -46,14 +46,14 @@ export default function AdminPage() {
       return
     }
     try {
-      createUser({ prenom, nom, email, password, role })
+      await createUser({ prenom, nom, email, password, role })
       setPrenom("")
       setNom("")
       setEmail("")
       setPassword("")
       setRole("employe")
       setSuccess("Utilisateur ajoute.")
-      load()
+      await load()
     } catch (err) {
       setError(err instanceof Error ? err.message : "Ajout impossible.")
     }

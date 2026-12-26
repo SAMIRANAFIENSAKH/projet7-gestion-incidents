@@ -7,15 +7,19 @@ import AppShell from "@/components/app-shell"
 import ClotureActions from "@/components/cloture-actions"
 import DeleteTicketButton from "@/components/delete-ticket-button"
 import TicketDetail from "@/components/ticket-detail"
-import { getTickets } from "@/lib/store"
+import { getTicket } from "@/lib/store"
 import type { Ticket } from "@/lib/types"
 
 export default function AdminTicketDetailPage() {
   const params = useParams<{ id: string }>()
   const [ticket, setTicket] = useState<Ticket | null>(null)
 
-  function load() {
-    setTicket(getTickets().find((t) => t.id === Number(params.id)) || null)
+  async function load() {
+    try {
+      setTicket(await getTicket(Number(params.id)))
+    } catch {
+      setTicket(null)
+    }
   }
 
   useEffect(() => {
