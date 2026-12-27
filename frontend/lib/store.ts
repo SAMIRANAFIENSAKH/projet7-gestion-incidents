@@ -52,16 +52,18 @@ export async function login(email: string, password: string): Promise<User | nul
   }
 }
 
-export async function resetPassword(email: string, newPassword: string): Promise<boolean> {
-  try {
-    await api("/api/password-reset", {
-      method: "POST",
-      body: JSON.stringify({ email, password: newPassword }),
-    })
-    return true
-  } catch {
-    return false
-  }
+export async function requestPasswordReset(email: string) {
+  await api("/api/password-reset", {
+    method: "POST",
+    body: JSON.stringify({ email }),
+  })
+}
+
+export async function confirmPasswordReset(token: string, password: string) {
+  await api("/api/password-reset/confirm", {
+    method: "POST",
+    body: JSON.stringify({ token, password }),
+  })
 }
 
 export async function logout() {
