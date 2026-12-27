@@ -44,7 +44,7 @@ Mot de passe : `demo123`
 
 `POST /api/login` renvoie `{ token, user }`.
 
-Les autres routes demandent :
+Les routes protégées demandent :
 
 ```
 Authorization: Bearer <token>
@@ -53,7 +53,8 @@ Authorization: Bearer <token>
 ## Routes
 
 - POST `/api/login` `{ email, password }`
-- La route POST `/api/password-reset` est desactivee (HTTP 403).
+- POST `/api/password-reset` `{ email }`
+- POST `/api/password-reset/confirm` `{ token, password }`
 - POST `/api/logout`
 - GET `/api/me`
 - GET `/api/users` responsable / admin
@@ -92,3 +93,31 @@ powershell -ExecutionPolicy Bypass -File .\LANCER-TESTS.ps1
 SLA : Critique 4 h, Haute 8 h, Normale 24 h.
 
 Statuts : Ouvert → Affecte → En cours → Resolu → Cloture.
+
+## Récupération du mot de passe
+
+1. Importer `sql/password_resets.sql` dans phpMyAdmin après l'installation de la base.
+   Cette migration ajoute une table. Seule, elle ne recrée pas les tables existantes.
+2. Configurer et tester le transport de mail PHP. Sous XAMPP, vérifier
+   `php.ini` et le relais SMTP ou l'outil de capture de mail local utilisé.
+3. Définir `INCIDENTDESK_RESET_FROM` dans PowerShell avant de démarrer PHP,
+   par exemple `$env:INCIDENTDESK_RESET_FROM = "incidentdesk@example.test"`
+   avec un expéditeur accepté par le transport configuré. Les comptes
+   `@demo.local` nécessitent une capture de mail locale pour la démo.
+4. Vérifier que `frontend_origin` correspond à l'adresse de l'interface.
+
+Le lien expire après 30 minutes et ne fonctionne qu'une fois. Une nouvelle
+demande acceptée invalide l'ancien lien. Les envois sont espacés d'au moins
+deux minutes par compte. Le jeton est stocké sous forme d'empreinte et la
+confirmation ferme les sessions existantes. Le mode démo reste local.
+Avant une exposition publique, prévoir un transport asynchrone et une
+limitation des requêtes par IP au niveau du serveur.
+
+### Scénarios de recette
+
+- Une adresse connue et une adresse inconnue ont la même réponse visible.
+- Le lien reçu permet de définir un mot de passe et de se connecter avec lui.
+- Un lien inconnu, déjà utilisé ou expiré est refusé.
+- Une requête contenant uniquement l'e-mail et le nouveau mot de passe
+  ne modifie pas le compte.
+- Une session créée avant la réinitialisation est refusée après celle-ci.

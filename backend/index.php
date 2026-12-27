@@ -1,6 +1,7 @@
 <?php
 
 require __DIR__ . '/lib.php';
+require __DIR__ . '/password_reset.php';
 
 cors();
 
@@ -40,7 +41,11 @@ try {
     }
 
     if ($method === 'POST' && $path === '/api/password-reset') {
-        fail('Reinitialisation indisponible. Contactez un administrateur.', 403);
+        request_password_reset($input);
+    }
+
+    if ($method === 'POST' && $path === '/api/password-reset/confirm') {
+        confirm_password_reset($input);
     }
 
     $user = current_user();
